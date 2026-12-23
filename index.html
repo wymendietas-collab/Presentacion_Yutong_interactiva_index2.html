@@ -380,7 +380,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
    <p class="note" id="critNote" style="margin-top:8px;text-align:left"></p>
   </div>
   <div class="stats" id="bayStat"></div>
-  <div class="card" style="padding:0;overflow:hidden"><table><thead><tr><th>Bahía</th><th class="n">Long.</th><th>Capacidad</th><th>Estado</th></tr></thead><tbody id="bayTb"></tbody></table></div>
+  <div class="card" style="padding:0;overflow:hidden"><table><thead><tr><th>Bahía</th><th class="n">Long.</th><th>Capacidad</th></tr></thead><tbody id="bayTb"></tbody></table></div>
   <p class="rule">Andén de 0.23 m en todas las bahías. Realizar pruebas de simulación de maniobra antes de autorizar la capacidad.</p>
   <input id="oR" type="hidden" value="2.40"><input id="oF" type="hidden" value="">
  </div>
@@ -558,7 +558,7 @@ seg('#p89Seg',v=>{p89=v;drawP89()});watch(p89Svg,drawP89);
 /* 4 bahías */
 const BAYS=[{n:'D6D-D6E-D6F',L:19.25,cap:'1 bus máx.',c:'D',e:'Restringido'},{n:'D6A-D6B-D6C',L:47.4,cap:'3 buses',c:'B',e:'Compatible'},{n:'Bajadas Nacionales',L:44.1,cap:'3 buses',c:'B',e:'Compatible'},{n:'Bajadas Internacionales',L:41.7,cap:'2 buses máx.',c:'C',e:'Limitado'}];
 $('#bay').innerHTML=BAYS.map((b,i)=>`<option value="${i}">${b.n} (${b.L.toFixed(2)} m)</option>`).join('');$('#bay').value=1;
-$('#bayTb').innerHTML=BAYS.map(b=>`<tr><td>${b.n}</td><td class="n">${b.L.toFixed(2)} m</td><td>${b.cap}</td><td><span class="pill p${b.c}">${b.e}</span></td></tr>`).join('');
+$('#bayTb').innerHTML=BAYS.map(b=>`<tr><td>${b.n}</td><td class="n">${b.L.toFixed(2)} m</td><td>${b.cap}</td></tr>`).join('');
 let mdl=13.8,crit='vol';const baySvg=$('#baySvg');
 /* Yutong: voladizos de la propuesta (trasero 3.70 m, delantero 3.00 m).
    Puertas: posición medida sobre la vista lateral de la imagen Talma (m desde la parte trasera) — estimación */
